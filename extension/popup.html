@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<style>
+  body { width: 320px; margin: 0; padding: 14px; background: #0d1117; color: #e6edf3;
+         font: 13px/1.5 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 14px; margin: 0 0 10px; }
+  label { display: block; color: #8b949e; margin: 8px 0 3px; }
+  input, select { width: 100%; box-sizing: border-box; background: #161b22; color: #e6edf3;
+                  border: 1px solid #30363d; border-radius: 6px; padding: 6px 8px; font: inherit; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button { flex: 1; background: #21262d; color: #e6edf3; border: 1px solid #30363d;
+           border-radius: 6px; padding: 7px; font: inherit; cursor: pointer; }
+  button:hover { border-color: #58a6ff; }
+  button.primary { background: #1f6feb; border-color: #1f6feb; }
+  #status { margin-top: 10px; color: #8b949e; min-height: 18px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+  <h1>context-canvas bridge</h1>
+  <label>本地服务地址</label>
+  <input id="server" placeholder="http://127.0.0.1:4173" />
+  <label>配对码（ccanvas serve --pair 打印）或 token</label>
+  <div style="display:flex;gap:8px">
+    <input id="token" placeholder="ABCD-1234 或 token" style="flex:1" />
+    <button id="pair" style="flex:0 0 auto">配对</button>
+  </div>
+  <label>上下文查询</label>
+  <input id="query" placeholder="当前在做什么" />
+  <label>预算</label>
+  <select id="budget">
+    <option value="3000">3k tokens</option>
+    <option value="6000" selected>6k tokens</option>
+    <option value="8000">8k tokens</option>
+    <option value="16000">16k tokens</option>
+  </select>
+  <div class="row">
+    <button id="capture">采集当前对话</button>
+    <button id="inject" class="primary">注入上下文包</button>
+  </div>
+  <div class="row">
+    <button id="canvas">打开画布</button>
+    <button id="save">保存设置</button>
+  </div>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>

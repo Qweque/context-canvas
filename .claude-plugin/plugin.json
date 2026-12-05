@@ -1,0 +1,10 @@
+{
+  "name": "context-canvas",
+  "version": "0.4.0",
+  "description": "Project context graph for Claude Code: auto-ingest sessions, resume context, MCP tools",
+  "author": {
+    "name": "context-canvas contributors"
+  },
+  "license": "MIT",
+  "keywords": ["context", "memory", "mcp", "local-first"]
+}

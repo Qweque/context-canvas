@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "context-canvas bridge",
+  "version": "0.2.0",
+  "description": "Capture web AI conversations into your local project context graph, and inject precomputed context packs.",
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "context-canvas"
+  }
+}

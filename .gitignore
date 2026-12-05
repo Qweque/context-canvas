@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.canvas/
+*.log
+.DS_Store
+.claude/settings.local.json
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

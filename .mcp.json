@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "context-canvas": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT:-.}/plugin/mcp.mjs"]
+    }
+  }
+}

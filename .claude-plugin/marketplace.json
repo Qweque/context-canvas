@@ -1,0 +1,15 @@
+{
+  "name": "context-canvas",
+  "description": "Local-first project context graph for Claude Code: auto-ingest, session resume, MCP tools",
+  "owner": {
+    "name": "context-canvas contributors"
+  },
+  "plugins": [
+    {
+      "name": "context-canvas",
+      "source": "./",
+      "description": "Project context graph for Claude Code: auto-ingest, session resume, MCP tools",
+      "version": "0.4.0"
+    }
+  ]
+}

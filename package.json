@@ -1,0 +1,62 @@
+{
+  "name": "context-canvas",
+  "version": "0.4.0",
+  "description": "Local-first project context canvas: an event-sourced graph shared by CLI agents and web AI",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "!dist/test",
+    "web",
+    "extension",
+    "docs",
+    "plugin",
+    "hooks",
+    "commands",
+    "skills",
+    ".claude-plugin",
+    ".mcp.json",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "DISCLAIMER.md"
+  ],
+  "bin": {
+    "ccanvas": "dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test \"dist/test/*.test.js\"",
+    "bench:offline": "npm run build && node dist/cli/index.js bench --offline",
+    "bench:gate": "npm run build && node dist/cli/index.js gate-eval",
+    "dev": "tsc && node dist/cli/index.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build && npm test",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "keywords": [
+    "ai",
+    "context",
+    "knowledge-graph",
+    "mcp",
+    "claude-code",
+    "local-first",
+    "event-sourcing",
+    "chatgpt",
+    "tokens"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "better-sqlite3": "^12.2.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.7.0"
+  }
+}
