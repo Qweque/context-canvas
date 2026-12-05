@@ -102,11 +102,16 @@ cd context-canvas && npm install && npm run build
 然后在 Claude Code 里：
 
 ```bash
-/plugin marketplace add D:\projects\context-canvas
+# 先 clone 并构建一次（SQLite 驱动按平台分发，不能只靠文本文件）
+git clone https://github.com/Qweque/context-canvas
+cd context-canvas && npm install && npm run build
+
+# 然后在 Claude Code 里
+/plugin marketplace add /path/to/context-canvas
 /plugin install context-canvas@context-canvas
 ```
 
-（仓库公开后也可以 `/plugin marketplace add <github-owner>/context-canvas`。GitHub 安装需要先在本地构建，因为 SQLite 驱动是按平台分发的原生模块；等发布到 npm 后，hook 包装脚本的 `npx context-canvas@latest` 回退才可用。）
+只从 GitHub 添加 marketplace 时没有 `dist/` 和 `node_modules`，所以要先把本地 checkout 构建好，再用本地路径添加。不要依赖同名的 npm 包：npm 上的 `context-canvas` 属于另一个项目。以后如果用唯一包名发布，可设 `CCANVAS_NPX_SPEC=@scope/context-canvas@latest` 开启 npx 回退。
 
 | 组件 | 行为 |
 |---|---|
@@ -125,6 +130,7 @@ cd context-canvas && npm install && npm run build
 
 - `CCANVAS_INJECT=0` — 完全不注入包；`=1` 恢复“会话开始无条件注入”的旧行为
 - `CCANVAS_INJECT_PROMPT=1` — 每次 prompt 都注入（昂贵）；`=0` 完全关闭 prompt 注入
+- `CCANVAS_NPX_SPEC` — 插件包装脚本的可选 npx 回退，例如 `@scope/context-canvas@latest`；默认关闭，因为无 scope 的 npm 名字属于另一个项目
 - `CCANVAS_SESSION_TOKEN_BUDGET=3000` — 单会话注入 token 上限（含首包）；`=0` 关闭首包后的增量
 - `CCANVAS_CACHE=0` — 关闭上下文包缓存；`CCANVAS_CACHE_TTL_HOURS`（默认 24）和 `CCANVAS_CACHE_MAX`（默认 200）可调
 - `CCANVAS_GATE_LOG=1` — 把闸门判断追加到 `.canvas/gate-log.jsonl`
@@ -165,7 +171,7 @@ ccanvas bundle "架构设计" --page-size 3000 --page 2
 
 分页按已排序节点的渲染字符数贪心切分，所以每页大小可预期。只有第 1 页带回答约定，后续页把预算都用在内容上。页头和页脚显示 `第 N/M 页`，`--json` 里也有 `page`、`pages`。MCP 的 `context_bundle` 接受 `page_size` 和 `page`，agent 可以按需再取下一页。每一页单独缓存。
 
-hook 包装脚本按本地 `dist/` → `ccanvas` → `npx context-canvas@latest` 的顺序找 CLI，都找不到就静默退出，不会打断会话。
+hook 包装脚本按本地 `dist/` → `ccanvas` 的顺序找 CLI，都找不到就静默退出，不会打断会话。它**不会**自动运行 `npx context-canvas@latest`：npm 上的这个名字属于另一个项目。需要 npx 回退时，用 `CCANVAS_NPX_SPEC` 指向你自己控制的包。
 
 ## 命令
 

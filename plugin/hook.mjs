@@ -38,7 +38,10 @@ if (process.env.CCANVAS_BIN) {
 }
 if (fs.existsSync(local)) attempts.push([process.execPath, [local, ...args]]);
 attempts.push(["ccanvas", args]);
-attempts.push(["npx", ["-y", "context-canvas@latest", ...args], true]);
+// Never run a different npm package that happens to share the name. A publish
+// under a unique name can opt in with CCANVAS_NPX_SPEC.
+const npxSpec = process.env.CCANVAS_NPX_SPEC;
+if (npxSpec) attempts.push(["npx", ["-y", npxSpec, ...args], true]);
 
 run(0);
 

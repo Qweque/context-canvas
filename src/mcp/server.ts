@@ -31,7 +31,7 @@ const NODE_TYPES = [
 
 export async function startMcpServer(root: string): Promise<void> {
   const canvas = new Canvas(root);
-  const server = new McpServer({ name: "context-canvas", version: "0.4.0" });
+  const server = new McpServer({ name: "context-canvas", version: "0.4.1" });
 
   server.registerTool(
     "search_nodes",

@@ -19,7 +19,9 @@ if (process.env.CCANVAS_BIN) {
 }
 if (fs.existsSync(local)) attempts.push([process.execPath, [local, "mcp"]]);
 attempts.push(["ccanvas", ["mcp"]]);
-attempts.push(["npx", ["-y", "context-canvas@latest", "mcp"], true]);
+// Never run a different npm package that happens to share the name.
+const npxSpec = process.env.CCANVAS_NPX_SPEC;
+if (npxSpec) attempts.push(["npx", ["-y", npxSpec, "mcp"], true]);
 
 run(0);
 

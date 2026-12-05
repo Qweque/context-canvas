@@ -109,14 +109,21 @@ cd context-canvas && npm install && npm run build
 Then in Claude Code:
 
 ```bash
-/plugin marketplace add D:\projects\context-canvas
+# clone and build once (the SQLite driver is per-platform, so this cannot be a
+# pure text plugin)
+git clone https://github.com/Qweque/context-canvas
+cd context-canvas && npm install && npm run build
+
+# then, in Claude Code
+/plugin marketplace add /path/to/context-canvas
 /plugin install context-canvas@context-canvas
 ```
 
-(Or `/plugin marketplace add <github-owner>/context-canvas` once the repo is
-public. A GitHub install needs a local build, because the native SQLite driver
-ships per-platform; once the package is published to npm, the hook wrapper's
-`npx context-canvas@latest` fallback covers that case too.)
+A GitHub-only marketplace entry has no `dist/` and no `node_modules`, so build a
+local checkout first and add that path. Do not rely on an unrelated npm package
+with the same name: the `context-canvas` name on npm belongs to another project.
+If you publish under a unique name later, set
+`CCANVAS_NPX_SPEC=@scope/context-canvas@latest` to opt into an npx fallback.
 
 What the plugin adds:
 
@@ -140,6 +147,9 @@ Environment switches:
   session-start pack (old behavior).
 - `CCANVAS_INJECT_PROMPT=1` — inject on every prompt (expensive). `=0` disables
   prompt injection entirely.
+- `CCANVAS_NPX_SPEC` — opt-in npx fallback for the plugin wrapper, e.g.
+  `@scope/context-canvas@latest`. Off by default because the unscoped npm name
+  belongs to another project.
 - `CCANVAS_SESSION_TOKEN_BUDGET=3000` — total tokens a session may inject,
   first pack included. `=0` disables deltas after the first pack.
 - `CCANVAS_CACHE=0` — disable the precomputed pack cache. Tune it with
@@ -210,9 +220,11 @@ pages spend their budget on content. The header and footer show `page N/M`, and
 `page_size` and `page`, so an agent can pull more only when it needs it. Each
 page has its own cache entry.
 
-The hook wrapper prefers a local `dist/`, then `ccanvas` on `PATH`, then
-`npx context-canvas@latest`, and exits quietly if none is available, so a broken
-install never breaks your session.
+The hook wrapper prefers a local `dist/`, then `ccanvas` on `PATH`, and exits
+quietly if none is available, so a broken install never breaks your session. It
+does **not** auto-run `npx context-canvas@latest`: that npm name belongs to a
+different project. Set `CCANVAS_NPX_SPEC` to a package you control if you want
+an npx fallback.
 
 ## Commands
 

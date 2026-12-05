@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.1 — 2026-12-05
+
+Distribution safety patch.
+
+- **Do not execute a same-named npm package.** The plugin hook and MCP wrapper
+  no longer fall back to `npx -y context-canvas@latest`. The unscoped npm name
+  `context-canvas` belongs to a different project, so that fallback could run
+  unrelated code. Use a local `dist/`, a global `ccanvas`, or opt in explicitly
+  with `CCANVAS_NPX_SPEC` pointing at a package you control.
+- **Accurate install docs.** GitHub-only plugin installs have no `dist/` or
+  `node_modules`; the README now says to build a local checkout and add that
+  path. Removed a local Windows path from the public instructions.
+- Tests and both deterministic checks are unchanged and pass.
+
 ## 0.4.0 — 2026-12-05
 
 Live-cache pass: context keeps arriving while a session runs, but saved tokens

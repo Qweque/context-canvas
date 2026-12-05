@@ -9,7 +9,7 @@
       "name": "context-canvas",
       "source": "./",
       "description": "Project context graph for Claude Code: auto-ingest, session resume, MCP tools",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   ]
 }

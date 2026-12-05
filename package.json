@@ -1,6 +1,6 @@
 {
   "name": "context-canvas",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Local-first project context canvas: an event-sourced graph shared by CLI agents and web AI",
   "type": "module",
   "license": "MIT",
